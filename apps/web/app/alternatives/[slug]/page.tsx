@@ -16,8 +16,8 @@ import { SiteHeader } from "@/components/site-header"
 import {
   ALTERNATIVES,
   ALTERNATIVES_PUBLISHED,
-  ALTERNATIVES_UPDATED,
   alternativeTitle,
+  alternativeUpdated,
   getAlternative,
   getRelatedAlternatives,
 } from "@/lib/alternatives"
@@ -31,14 +31,15 @@ const AT_A_GLANCE = [
   { label: "Placement", value: "You decide, directly" },
 ]
 
-const UPDATED_LABEL = new Date(
-  `${ALTERNATIVES_UPDATED}T00:00:00Z`
-).toLocaleDateString("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-})
+/** "2026-11-07" → "November 7, 2026". */
+function formatDate(date: string) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
 
 export function generateStaticParams() {
   return ALTERNATIVES.map((alternative) => ({ slug: alternative.slug }))
@@ -88,6 +89,7 @@ export default async function AlternativePage(
   const url = `${SITE_URL}/alternatives/${alternative.slug}`
   const title = alternativeTitle(alternative)
   const related = getRelatedAlternatives(alternative)
+  const updated = alternativeUpdated(alternative)
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -116,7 +118,7 @@ export default async function AlternativePage(
         description: alternative.tagline,
         url,
         datePublished: ALTERNATIVES_PUBLISHED,
-        dateModified: ALTERNATIVES_UPDATED,
+        dateModified: updated,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: {
           "@type": "Organization",
@@ -208,6 +210,15 @@ export default async function AlternativePage(
                     </div>
                   ))}
                 </dl>
+                {/* Keyword-anchored link to the homepage from every
+                    comparison page (target: "backlink exchange"). */}
+                <Link
+                  href="/#how-it-works"
+                  className="mt-2 inline-flex items-center gap-1 border-t border-hairline pt-3 text-[13px] font-medium text-brand-strong"
+                >
+                  How our free backlink exchange works
+                  <IconArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -249,7 +260,7 @@ export default async function AlternativePage(
             <article data-article-body className="min-w-0">
               <p className="mb-8 text-[13px] text-ink-muted">
                 Last updated{" "}
-                <time dateTime={ALTERNATIVES_UPDATED}>{UPDATED_LABEL}</time>
+                <time dateTime={updated}>{formatDate(updated)}</time>
               </p>
               <Content />
               {related.length > 0 && (

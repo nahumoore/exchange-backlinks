@@ -15,6 +15,11 @@ export type Alternative = {
    * another name too (e.g. "Featured.com (Terkel)"). Defaults to `name`.
    */
   searchName?: string
+  /**
+   * Set when this one comparison is revised on its own (YYYY-MM-DD).
+   * Defaults to ALTERNATIVES_UPDATED. Never bump it automatically.
+   */
+  updated?: string
 }
 
 export const ALTERNATIVES: Alternative[] = [
@@ -24,6 +29,7 @@ export const ALTERNATIVES: Alternative[] = [
     category: "AI content platform",
     tagline:
       "AI blog-content subscription with a backlink exchange bundled in.",
+    updated: "2026-12-13",
   },
   {
     slug: "outrank",
@@ -64,6 +70,7 @@ export const ALTERNATIVES: Alternative[] = [
     category: "link building marketplace",
     tagline:
       "A pay-per-placement guest post and PR marketplace, not a link trade.",
+    updated: "2026-12-13",
   },
   {
     slug: "authority-exchange",
@@ -105,6 +112,18 @@ export const ALTERNATIVES: Alternative[] = [
 export const ALTERNATIVES_PUBLISHED = "2026-07-10"
 export const ALTERNATIVES_UPDATED = "2026-11-07"
 
+/** When this comparison was last meaningfully revised (YYYY-MM-DD). */
+export function alternativeUpdated(alternative: Alternative) {
+  return alternative.updated ?? ALTERNATIVES_UPDATED
+}
+
+/** Most recent revision across all comparisons, for the index page. */
+export function latestAlternativesUpdate() {
+  return (
+    ALTERNATIVES.map(alternativeUpdated).sort().at(-1) ?? ALTERNATIVES_UPDATED
+  )
+}
+
 export function getAlternative(slug: string): Alternative | undefined {
   return ALTERNATIVES.find((a) => a.slug === slug)
 }
@@ -121,7 +140,7 @@ export function getRelatedAlternatives(alternative: Alternative) {
  * "best X alternative", so lead with that instead of the brand name.
  */
 export function alternativeTitle(alternative: Alternative) {
-  const year = ALTERNATIVES_UPDATED.slice(0, 4)
+  const year = alternativeUpdated(alternative).slice(0, 4)
   const name = alternative.searchName ?? alternative.name
   return `Best ${name} Alternatives in ${year} (Free & Paid)`
 }
