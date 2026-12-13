@@ -60,9 +60,7 @@ function resolveTestRecipient(to: string, subject: string) {
   if (!TEST_MODE) return { to, subject }
   const testRecipient = process.env.EMAIL_TEST_RECIPIENT
   if (!testRecipient) {
-    throw new Error(
-      "EMAIL_TEST_MODE is on but EMAIL_TEST_RECIPIENT is not set"
-    )
+    throw new Error("EMAIL_TEST_MODE is on but EMAIL_TEST_RECIPIENT is not set")
   }
   return { to: testRecipient, subject: `[TEST → ${to}] ${subject}` }
 }
@@ -172,16 +170,42 @@ export type DigestSend = {
   unsubscribeUrl: string
 }
 
+/** e.g. "3 marketing sites want to swap backlinks with you". */
+function digestSubject(listings: DigestListing[]) {
+  const count = listings.length
+  const niches = new Set(listings.map((listing) => listing.niche))
+  const nicheLabel = niches.size === 1 ? `${listings[0]!.niche} ` : ""
+  return count === 1
+    ? `1 ${nicheLabel}site wants to swap backlinks with you`
+    : `${count} ${nicheLabel}sites want to swap backlinks with you`
+}
+
+// The relay only forwards mail sent from the member's registered address,
+// so the steps spell that out — a reply from another account is dropped.
+function digestSteps(to: string, format: "html" | "text") {
+  return [
+    format === "html"
+      ? "Pick a site and hit “Contact this site”. A short intro email opens, ready to send — edit it however you like."
+      : "Pick a site and email its contact address below. Say hi and suggest a swap.",
+    `Send it from ${to}. We forward it without revealing your domain, and their reply lands straight in your inbox.`,
+    "Agree on pages and anchor text between you. No rules from us.",
+  ]
+}
+
 function buildDigestEmailPayload({ to, listings, unsubscribeUrl }: DigestSend) {
-  const plural = listings.length === 1 ? "" : "es"
-  const subject = `${listings.length} match${plural} for you on ${SITE_NAME}`
-  const intro = `We found ${listings.length} site${plural} in your niche that want to swap backlinks. Reply to any contact address below to set up a swap — you deal directly with the owner. We keep both sites hidden until you reach out.`
+  const subject = digestSubject(listings)
+  const intro =
+    listings.length === 1
+      ? "This member publishes in your niche and is open to a link swap."
+      : "These members publish in your niche and are open to a link swap."
 
   const text = [
     intro,
     "",
+    ...digestSteps(to, "text").map((step, i) => `${i + 1}. ${step}`),
+    "",
     ...listings.flatMap((listing, i) => [
-      `${i + 1}. ${listing.niche}${listing.domainRating !== null ? ` (DR ${listing.domainRating})` : ""}`,
+      `Site ${i + 1}: ${listing.niche}${listing.domainRating !== null ? ` (DR ${listing.domainRating})` : ""}`,
       listing.description,
       `Keywords: ${listing.keywords.join(", ")}`,
       `Contact: ${listing.contactEmail}`,
@@ -192,10 +216,24 @@ function buildDigestEmailPayload({ to, listings, unsubscribeUrl }: DigestSend) {
     `Don't want these emails? Unsubscribe: ${unsubscribeUrl}`,
   ].join("\n")
 
+  const stepsHtml = digestSteps(to, "html")
+    .map(
+      (step, i) => `
+        <tr>
+          <td style="vertical-align: top; padding: 0 10px 10px 0;">
+            <span style="display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 11px; background: #f2f2f2; color: #111; font-size: 12px; font-weight: 600; text-align: center;">${i + 1}</span>
+          </td>
+          <td style="vertical-align: top; padding: 0 0 10px; font-size: 15px; line-height: 1.5; color: #333;">${escapeHtml(step)}</td>
+        </tr>
+      `
+    )
+    .join("")
+
   const html = `
     <div style="font-family: ui-sans-serif, system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
       <p style="font-size: 14px; color: #666;">${SITE_NAME}</p>
       <p style="font-size: 16px; line-height: 1.6;">${intro}</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 16px 0 8px;">${stepsHtml}</table>
       ${listings.map(digestListingCard).join("")}
       ${MENTIOHUNT_FOOTER_HTML}
       <p style="font-size: 12px; color: #aaa; margin-top: 20px;">Don't want these emails? <a href="${unsubscribeUrl}" style="color: #aaa; text-decoration: underline;">Unsubscribe</a></p>
@@ -238,11 +276,27 @@ export async function sendDigestEmails(sends: DigestSend[]) {
   }
 }
 
+// Pre-written first message, so contacting a match is one click and a send
+// instead of a blank email. The relay already prepends the sender's site
+// stats, so this only needs to open the conversation.
+function contactEmailBody(niche: string) {
+  return [
+    "Hi there,",
+    "",
+    `I found your site in this week's ${SITE_NAME} matches. We're both in ${niche}, so I think a link swap could work well for both of us.`,
+    "",
+    "My idea: I add a link to your site from a relevant page on mine, and you do the same from one of yours. Happy to go with whatever page and anchor text make sense for you.",
+    "",
+    "If you're interested, reply and we can share URLs.",
+    "",
+    "Thanks!",
+  ].join("\r\n")
+}
+
 function digestListingCard(listing: DigestListing) {
-  const mailtoSubject = encodeURIComponent(
-    `Backlink exchange — ${listing.niche}`
-  )
-  const mailto = `mailto:${listing.contactEmail}?subject=${mailtoSubject}`
+  const mailtoSubject = encodeURIComponent(`Backlink swap? (${listing.niche})`)
+  const mailtoBody = encodeURIComponent(contactEmailBody(listing.niche))
+  const mailto = `mailto:${listing.contactEmail}?subject=${mailtoSubject}&body=${mailtoBody}`
   return `
     <div style="border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; margin: 20px 0;">
       ${statsBlockHtml(listing)}
@@ -294,12 +348,15 @@ export async function sendRelayEmail({
 
   // Quoted — an "@" in a display name is only valid RFC 5322 syntax inside
   // a quoted-string; unquoted, it's a malformed From header.
-  const displayName = `${senderEmail} (a ${niche} site, via ${SITE_NAME})`.replace(
-    /(["\\])/g,
-    "\\$1"
-  )
+  const displayName =
+    `${senderEmail} (a ${niche} site, via ${SITE_NAME})`.replace(
+      /(["\\])/g,
+      "\\$1"
+    )
 
-  const fromAddress = extractFromAddress(process.env.RESEND_FROM ?? DEFAULT_FROM)
+  const fromAddress = extractFromAddress(
+    process.env.RESEND_FROM ?? DEFAULT_FROM
+  )
 
   const senderSiteHtml = senderSite
     ? `
