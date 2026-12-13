@@ -137,6 +137,66 @@ create table if not exists public.relay_messages (
 create index if not exists relay_messages_created_at_idx on public.relay_messages (created_at);
 create index if not exists relay_messages_thread_idx on public.relay_messages (thread_id);
 
+-- "Did your swap work out?" follow-ups: one per thread, sent to the member
+-- who made first contact, ~2 weeks after that first relayed message. This is
+-- the only signal we get on whether contacts turn into real link swaps,
+-- since the conversation moves off-platform after the first relay.
+create table if not exists public.exchange_followups (
+  thread_id uuid primary key references public.relay_threads (id) on delete cascade,
+  member_id uuid not null references public.members (id) on delete cascade,
+  sent_at timestamptz not null default now(),
+  answer text check (answer in ('swapped', 'talking', 'no_swap')),
+  answered_at timestamptz
+);
+
+create index if not exists exchange_followups_member_idx on public.exchange_followups (member_id, sent_at);
+
+-- Threads due a follow-up: first forwarded contact older than p_min_age, no
+-- follow-up yet, initiator still subscribed and not asked about another
+-- thread in the last 7 days. At most one row per member, oldest first.
+create or replace function public.due_exchange_followups(p_min_age interval, p_limit int)
+returns table (
+  thread_id uuid,
+  member_id uuid,
+  email text,
+  niche text,
+  first_contact_at timestamptz
+)
+language sql
+stable
+set search_path = ''
+as $body$
+  with first_contact as (
+    select distinct on (m.thread_id) m.thread_id, m.sender_side, m.created_at
+    from public.relay_messages m
+    where m.outcome = 'forwarded'
+      and m.thread_id is not null
+      and m.sender_side is not null
+    order by m.thread_id, m.created_at
+  ),
+  due as (
+    select distinct on (mem.id)
+      fc.thread_id, mem.id as member_id, mem.email, t.niche,
+      fc.created_at as first_contact_at
+    from first_contact fc
+    join public.relay_threads t on t.id = fc.thread_id
+    join public.sites s
+      on s.id = case when fc.sender_side = 'a' then t.site_a_id else t.site_b_id end
+    join public.members mem on mem.id = s.member_id
+    where fc.created_at < now() - p_min_age
+      and mem.unsubscribed_at is null
+      and not exists (
+        select 1 from public.exchange_followups f where f.thread_id = fc.thread_id
+      )
+      and not exists (
+        select 1 from public.exchange_followups f
+        where f.member_id = mem.id and f.sent_at > now() - interval '7 days'
+      )
+    order by mem.id, fc.created_at
+  )
+  select * from due order by first_contact_at limit p_limit;
+$body$;
+
 -- One row per calendar day, tracking total Resend sends (digests + relay
 -- forwards) so both stay under the account-wide 90/day cap.
 create table if not exists public.email_usage (
@@ -149,6 +209,7 @@ alter table public.sites enable row level security;
 alter table public.relay_threads enable row level security;
 alter table public.email_usage enable row level security;
 alter table public.relay_messages enable row level security;
+alter table public.exchange_followups enable row level security;
 -- No policies on purpose: all access goes through the server-side secret key.
 
 -- Atomically reserves one send against today's usage row, returning whether

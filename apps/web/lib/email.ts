@@ -388,6 +388,90 @@ export async function sendRelayEmail({
   if (error) throw new Error(`Resend failed: ${error.message}`)
 }
 
+export type FollowupSend = {
+  to: string
+  niche: string
+  firstContactAt: Date
+  /** One link per answer, each opening the /exchange-feedback page. */
+  answerLinks: { label: string; url: string }[]
+  unsubscribeUrl: string
+}
+
+function buildFollowupEmailPayload({
+  to,
+  niche,
+  firstContactAt,
+  answerLinks,
+  unsubscribeUrl,
+}: FollowupSend) {
+  const subject = "Did your backlink swap work out?"
+  const date = firstContactAt.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  })
+  const intro = `On ${date} you contacted a ${niche} site through ${SITE_NAME}. Did you end up swapping links?`
+  const why =
+    "It takes a few seconds and tells us which matches actually work, so we can send you better ones."
+
+  const text = [
+    intro,
+    "",
+    ...answerLinks.map((link) => `${link.label}: ${link.url}`),
+    "",
+    why,
+    "",
+    `Don't want these emails? Unsubscribe: ${unsubscribeUrl}`,
+  ].join("\n")
+
+  const buttonsHtml = answerLinks
+    .map(
+      (link, i) =>
+        `<a href="${link.url}" style="display: block; text-align: center; margin: 0 0 10px; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 600; ${
+          i === 0
+            ? "background: #111; color: #fff;"
+            : "background: #fff; color: #111; border: 1px solid #ddd;"
+        }">${escapeHtml(link.label)}</a>`
+    )
+    .join("")
+
+  const html = `
+    <div style="font-family: ui-sans-serif, system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
+      <p style="font-size: 14px; color: #666;">${SITE_NAME}</p>
+      <p style="font-size: 16px; line-height: 1.6;">${escapeHtml(intro)}</p>
+      <div style="margin: 24px 0;">${buttonsHtml}</div>
+      <p style="font-size: 14px; color: #666; line-height: 1.6;">${escapeHtml(why)}</p>
+      <p style="font-size: 12px; color: #aaa; margin-top: 20px;">Don't want these emails? <a href="${unsubscribeUrl}" style="color: #aaa; text-decoration: underline;">Unsubscribe</a></p>
+    </div>
+  `
+
+  const recipient = resolveTestRecipient(to, subject)
+  return {
+    from: process.env.RESEND_FROM ?? DEFAULT_FROM,
+    to: recipient.to,
+    subject: recipient.subject,
+    text,
+    html,
+  }
+}
+
+// "Did your swap work out?" follow-ups, batched like the digest so a run
+// costs one Resend call per 100 recipients.
+export async function sendFollowupEmails(sends: FollowupSend[]) {
+  if (sends.length === 0) return
+
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) throw new Error("Missing RESEND_API_KEY env variable")
+  const resend = new Resend(apiKey)
+
+  const payloads = sends.map(buildFollowupEmailPayload)
+  for (let i = 0; i < payloads.length; i += BATCH_CHUNK_SIZE) {
+    const chunk = payloads.slice(i, i + BATCH_CHUNK_SIZE)
+    const { error } = await resend.batch.send(chunk)
+    if (error) throw new Error(`Resend batch failed: ${error.message}`)
+  }
+}
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
