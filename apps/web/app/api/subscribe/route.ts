@@ -2,11 +2,18 @@ import { type NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 
 import { sendVerificationEmail } from "@/lib/email"
+import { firstTouchSchema } from "@/lib/first-touch"
 import { SITE_URL } from "@/lib/site"
 import { getSupabaseAdmin } from "@/lib/supabase/admin"
 import { signVerifyToken } from "@/lib/verify-token"
 
-const bodySchema = z.object({ email: z.email() })
+const bodySchema = z.object({
+  email: z.email(),
+  // Best-effort first-touch attribution from the browser; never blocks signup.
+  source: firstTouchSchema.optional().catch(undefined),
+})
+
+const MEMBER_COLUMNS = "id, verified_at, last_email_sent_at"
 
 // Skip sending if we already emailed this address within the window.
 const RESEND_THROTTLE_MS = 60 * 1000
@@ -22,14 +29,31 @@ export async function POST(request: NextRequest) {
   const email = parsed.data.email.toLowerCase()
 
   const supabase = getSupabaseAdmin()
-  const { data: member, error } = await supabase
+  // Insert-only so signup_source records how the member first arrived and is
+  // never overwritten when an existing member re-requests a link.
+  const { data: inserted, error: insertError } = await supabase
     .from("members")
-    .upsert({ email }, { onConflict: "email" })
-    .select("id, verified_at, last_email_sent_at")
-    .single()
-  if (error || !member) {
-    console.error("subscribe: member upsert failed", error)
+    .upsert(
+      { email, signup_source: parsed.data.source ?? null },
+      { onConflict: "email", ignoreDuplicates: true }
+    )
+    .select(MEMBER_COLUMNS)
+  if (insertError) {
+    console.error("subscribe: member insert failed", insertError)
     return NextResponse.json({ error: "server_error" }, { status: 500 })
+  }
+  let member = inserted?.[0]
+  if (!member) {
+    const { data: existing, error: selectError } = await supabase
+      .from("members")
+      .select(MEMBER_COLUMNS)
+      .eq("email", email)
+      .single()
+    if (selectError || !existing) {
+      console.error("subscribe: member lookup failed", selectError)
+      return NextResponse.json({ error: "server_error" }, { status: 500 })
+    }
+    member = existing
   }
 
   // Real emails link to the canonical site URL (never the Host header); dev

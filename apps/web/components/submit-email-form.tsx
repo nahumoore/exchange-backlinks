@@ -7,6 +7,7 @@ import { z } from "zod"
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
+import { readFirstTouch } from "@/lib/first-touch"
 
 const emailSchema = z.email()
 
@@ -29,7 +30,7 @@ export function SubmitEmailForm() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: parsed.data }),
+        body: JSON.stringify({ email: parsed.data, source: readFirstTouch() }),
       })
       if (!res.ok) throw new Error()
       const data: { devVerifyUrl?: string } = await res.json()

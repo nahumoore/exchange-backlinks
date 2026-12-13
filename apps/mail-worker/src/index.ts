@@ -14,7 +14,9 @@ declare global {
 // nothing else — all matching/relay/DB logic stays in the Next app.
 export default {
   async scheduled(_event, env, ctx) {
-    ctx.waitUntil(runDigest(env))
+    // Sequential: follow-ups share the digest's daily send budget, so they
+    // only get whatever the digest leaves over.
+    ctx.waitUntil(runDigest(env).then(() => runFollowups(env)))
   },
 
   async email(message, env, ctx) {
@@ -36,7 +38,24 @@ async function runDigest(env: CloudflareEnv) {
   }
 }
 
-async function relayInbound(message: ForwardableEmailMessage, env: CloudflareEnv) {
+async function runFollowups(env: CloudflareEnv) {
+  try {
+    const res = await fetch(`${env.APP_URL}/api/followups/run`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
+    })
+    if (!res.ok) {
+      console.error(`followups/run failed: ${res.status} ${await res.text()}`)
+    }
+  } catch (error) {
+    console.error("followups/run request errored", error)
+  }
+}
+
+async function relayInbound(
+  message: ForwardableEmailMessage,
+  env: CloudflareEnv
+) {
   try {
     const buffer = await new Response(message.raw).arrayBuffer()
     const parsed = await PostalMime.parse(buffer)

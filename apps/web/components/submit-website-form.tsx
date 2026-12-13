@@ -25,12 +25,24 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
 import { Textarea } from "@workspace/ui/components/textarea"
+import { HeardFromQuestion } from "@/components/heard-from-question"
 import { domainSchema } from "@/lib/domain"
 import { NICHE_NAMES } from "@/lib/niches"
 
 type Analysis = { domainRating: number | null; description: string }
 
-export function SubmitWebsiteForm({ memberId }: { memberId: string }) {
+export function SubmitWebsiteForm({
+  memberId,
+  askHeardFrom,
+}: {
+  memberId: string
+  /** Whether the member still hasn't answered "How did you find us?". */
+  askHeardFrom: boolean
+}) {
+  // Stays shown (as the thank-you) in the dialog it was answered in, and
+  // isn't asked again for later sites.
+  const [showHeardFrom, setShowHeardFrom] = useState(askHeardFrom)
+  const [heardFromAnswered, setHeardFromAnswered] = useState(false)
   const [phase, setPhase] = useState<
     "domain" | "analyzing" | "details" | "submitting"
   >("domain")
@@ -42,6 +54,11 @@ export function SubmitWebsiteForm({ memberId }: { memberId: string }) {
   const [description, setDescription] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [submittedDomain, setSubmittedDomain] = useState<string | null>(null)
+
+  function closeSubmittedDialog() {
+    setSubmittedDomain(null)
+    if (heardFromAnswered) setShowHeardFrom(false)
+  }
 
   function resetToDomain() {
     setPhase("domain")
@@ -282,7 +299,7 @@ export function SubmitWebsiteForm({ memberId }: { memberId: string }) {
       <Dialog
         open={submittedDomain !== null}
         onOpenChange={(open) => {
-          if (!open) setSubmittedDomain(null)
+          if (!open) closeSubmittedDialog()
         }}
       >
         <DialogContent>
@@ -298,6 +315,14 @@ export function SubmitWebsiteForm({ memberId }: { memberId: string }) {
               ready to swap.
             </DialogDescription>
           </DialogHeader>
+          {showHeardFrom && (
+            <div className="border-t border-hairline pt-4">
+              <HeardFromQuestion
+                memberId={memberId}
+                onAnswered={() => setHeardFromAnswered(true)}
+              />
+            </div>
+          )}
           <DialogFooter>
             <Button
               variant="outline"
@@ -306,9 +331,7 @@ export function SubmitWebsiteForm({ memberId }: { memberId: string }) {
             >
               Back to home
             </Button>
-            <Button onClick={() => setSubmittedDomain(null)}>
-              Add another website
-            </Button>
+            <Button onClick={closeSubmittedDialog}>Add another website</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

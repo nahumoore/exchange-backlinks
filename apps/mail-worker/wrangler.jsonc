@@ -11,7 +11,7 @@
     "enabled": true,
   },
   "keep_vars": true,
-  // Weekday digest cron, 14:00 UTC (Mon-Fri) — no weekend sends.
+  // Weekday digest + swap follow-up cron, 14:00 UTC (Mon-Fri) — no weekend sends.
   "triggers": {
     "crons": ["0 14 * * 1-5"],
   },
@@ -20,5 +20,5 @@
   },
   // CRON_SECRET must be set as a dashboard Secret (wrangler secret put
   // CRON_SECRET) — it authenticates this worker's calls to the Next app's
-  // /api/digest/run and /api/relay/inbound routes.
+  // /api/digest/run, /api/followups/run and /api/relay/inbound routes.
 }
