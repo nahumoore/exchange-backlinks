@@ -96,8 +96,8 @@ const EXCHANGE_TYPES = [
     verdict: "Hides the swap",
     body: "Site A links to B, and B's sister site C links back to A. It's built to make the trade harder to spot, but it's still an arranged link — and Google's spam policies cover it all the same.",
     link: {
-      href: "/guides/link-exchange-seo",
-      label: "Link exchange types and their risks",
+      href: "/guides/reciprocal-links#are-3-way-abc-link-exchanges-safer",
+      label: "Are 3-way (ABC) link exchanges safer?",
     },
   },
   {

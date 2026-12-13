@@ -41,6 +41,8 @@ SEO content plans for exchange-backlinks.com. Each map groups the pages we want 
 | Homepage                                               | backlink exchange (140, position ~19 in GSC Nov–Dec 2026)                                                          | Visible "What is a backlink exchange?" section with types + links to guides/alternatives; "backlink exchange" anchors from guides and every comparison page                              | Done 2026-12-13       |
 | `/alternatives/collaborator`, `/alternatives/distribb` | collaborator.pro, distribb                                                                                         | Still not indexed on 2026-12-13. Rewritten with fresh, sourced data (~1,200 words each), per-page lastmod, linked from the link exchange guide. **Request indexing in GSC after deploy** | Done 2026-12-13       |
 
+| Comparisons ↔ guides | link exchange seo, reciprocal link(s), abc link exchange, outrank / ranklytics / rankchase alternatives | Internal-linking pass (GSC 2026-09-13 → 2026-12-12): every comparison links to a guide section, "free alternatives" anchors → "best link exchange sites", the link exchange guide names and links all 11 tools, and every ABC mention (homepage card included) points to `/guides/reciprocal-links#are-3-way-abc-link-exchanges-safer` until the ABC guide ships. KarmaLinks' ABC FAQ corrected | Done 2026-12-13 |
+
 ### Cluster 1: Link exchange, explained (informational; low KD, builds topical authority)
 
 Each article links up to the homepage with the anchor "backlink exchange" or "free backlink exchange", and ends with a `/submit` CTA.
