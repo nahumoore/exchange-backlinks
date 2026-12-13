@@ -78,6 +78,39 @@ const RULES = [
   },
 ] as const
 
+// Visible explainer for the head term "backlink exchange" (homepage sat at
+// position ~19 for it in GSC, Nov–Dec 2026, while the FAQ answers live in
+// collapsed <details>). Each type links out to the page that covers it in depth.
+const EXCHANGE_TYPES = [
+  {
+    name: "One-for-one exchange",
+    verdict: "What we do",
+    body: "Two sites in the same niche each place one link to the other, where it actually helps the reader. Done occasionally and in the open, this is how links between related sites have always happened.",
+    link: {
+      href: "/guides/reciprocal-links",
+      label: "Are reciprocal links bad for SEO?",
+    },
+  },
+  {
+    name: "Three-way (ABC) exchange",
+    verdict: "Hides the swap",
+    body: "Site A links to B, and B's sister site C links back to A. It's built to make the trade harder to spot, but it's still an arranged link — and Google's spam policies cover it all the same.",
+    link: {
+      href: "/guides/link-exchange-seo",
+      label: "Link exchange types and their risks",
+    },
+  },
+  {
+    name: "Credit networks & marketplaces",
+    verdict: "You don't pick the partner",
+    body: "You earn credits by hosting links and spend them on links from a shared pool, often auto-inserted into AI-written articles. Convenient, but you rarely choose — or even see — the sites involved.",
+    link: {
+      href: "/alternatives",
+      label: "Backlink exchange platforms compared",
+    },
+  },
+] as const
+
 // Answers target the "backlink exchange" / "free link exchange" queries the
 // homepage already gets impressions for in Search Console.
 const FAQ = [
@@ -98,6 +131,12 @@ const FAQ = [
     question: "Are link exchanges against Google's guidelines?",
     answer:
       "Google's spam policies target excessive link exchanges — swapping links at scale purely for cross-linking. An occasional, editorial link between two real sites in the same niche is normal on the web. That's why we only match same-niche sites, keep every swap one for one, and leave placement up to you so each link fits the content.",
+  },
+  {
+    slug: "vs-buying",
+    question: "Is a backlink exchange the same as buying links?",
+    answer:
+      "No. Buying links that pass ranking credit goes against Google's spam policies unless they're marked rel=\"sponsored\". In a backlink exchange no money changes hands: two relevant sites agree to reference each other's content. Keep swaps occasional, same-niche, and placed where they help the reader, and they look like what they are — normal links between related sites.",
   },
   {
     slug: "matching",
@@ -348,6 +387,68 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* What a backlink exchange is */}
+        <section
+          id="what-is-a-backlink-exchange"
+          aria-labelledby="what-is-title"
+          className="scroll-mt-[60px] px-4 pt-20 sm:px-6 sm:pt-28 lg:pt-32"
+        >
+          <div className="mx-auto max-w-[1120px]">
+            <SectionHeading
+              id="what-is-title"
+              eyebrow="Backlink exchange, explained"
+              title={
+                <>
+                  What is a backlink exchange?{" "}
+                  <span className="text-ink-muted">
+                    And which kind is worth doing.
+                  </span>
+                </>
+              }
+              description="A backlink exchange is an agreement between websites to link to each other, usually to help both rank. Google's spam policies call out excessive link exchanges — swaps at scale, purely for cross-linking — not the occasional link between two related sites that genuinely helps their readers. How you exchange matters more than whether you do."
+            />
+            <ul className="mt-12 grid gap-3.5 md:grid-cols-3">
+              {EXCHANGE_TYPES.map((type) => (
+                <li
+                  key={type.name}
+                  className="flex flex-col gap-3 rounded-xl border border-border bg-card p-[22px] shadow-card"
+                >
+                  <span className="text-[13px] font-semibold text-brand-strong">
+                    {type.verdict}
+                  </span>
+                  <h3 className="font-heading text-xl font-bold tracking-[-0.01em] text-ink">
+                    {type.name}
+                  </h3>
+                  <p className="flex-1 text-[15px] leading-6 text-pretty text-ink-secondary">
+                    {type.body}
+                  </p>
+                  <Link
+                    href={type.link.href}
+                    className="inline-flex items-center gap-1 text-[14px] font-medium text-ink underline decoration-input underline-offset-4 transition-colors hover:decoration-current"
+                  >
+                    {type.link.label}
+                    <IconArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 max-w-3xl text-[17px] leading-[27px] text-pretty text-ink-secondary">
+              We only do the first kind: a free backlink exchange where you see
+              who you&apos;re trading with before anything goes live, every
+              match is in your B2B niche, and you place each link yourself. No
+              credits, no automated placements, no link pools. For a
+              step-by-step process, read{" "}
+              <Link
+                href="/guides/link-exchange-seo"
+                className="font-medium text-ink underline decoration-input underline-offset-4 transition-colors hover:decoration-current"
+              >
+                how to do a link exchange safely
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
