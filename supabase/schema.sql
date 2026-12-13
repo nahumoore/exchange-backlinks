@@ -23,6 +23,23 @@ alter table public.members add column if not exists last_digest_sent_at timestam
 -- clearing this column would fully restore participation.
 alter table public.members add column if not exists unsubscribed_at timestamptz;
 
+-- Acquisition attribution, captured once when the member first signs up:
+-- { referrer, landing_path, utm_source, utm_medium, utm_campaign } from the
+-- visitor's first page view on the site. Null for members who joined before
+-- this was tracked.
+alter table public.members add column if not exists signup_source jsonb;
+
+-- Self-reported "how did you find us?" answer, asked once after the member
+-- adds their first site. Values live in apps/web/lib/heard-from.ts.
+alter table public.members add column if not exists heard_from text;
+alter table public.members drop constraint if exists members_heard_from_check;
+alter table public.members add constraint members_heard_from_check check (
+  heard_from in (
+    'google', 'chatgpt', 'perplexity', 'claude', 'other_ai',
+    'community', 'friend', 'other'
+  )
+);
+
 create table if not exists public.sites (
   id uuid primary key default gen_random_uuid(),
   member_id uuid not null references public.members (id) on delete cascade,

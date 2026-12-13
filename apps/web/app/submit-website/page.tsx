@@ -24,15 +24,17 @@ export default async function SubmitWebsitePage(
   const { id } = await props.searchParams
   let memberId =
     typeof id === "string" && z.uuid().safeParse(id).success ? id : undefined
+  let askHeardFrom = false
 
   // Unknown id or unverified member → render the invalid-link state below.
   if (memberId) {
     const { data: member } = await getSupabaseAdmin()
       .from("members")
-      .select("id, verified_at")
+      .select("id, verified_at, heard_from")
       .eq("id", memberId)
       .maybeSingle()
     if (!member || member.verified_at === null) memberId = undefined
+    else askHeardFrom = member.heard_from === null
   }
 
   if (!memberId) {
@@ -70,7 +72,7 @@ export default async function SubmitWebsitePage(
         Your email is verified. Add as many sites as you like — each one stays
         hidden from other members until you both agree to swap.
       </FormPageHeading>
-      <SubmitWebsiteForm memberId={memberId} />
+      <SubmitWebsiteForm memberId={memberId} askHeardFrom={askHeardFrom} />
     </FormPageShell>
   )
 }

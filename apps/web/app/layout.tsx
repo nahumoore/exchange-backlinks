@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Figtree, Inter } from "next/font/google"
 
 import "@workspace/ui/globals.css"
+import { FirstTouchTracker } from "@/components/first-touch-tracker"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
 import { cn } from "@workspace/ui/lib/utils"
@@ -52,6 +53,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <FirstTouchTracker />
       </body>
     </html>
   )
