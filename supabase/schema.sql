@@ -58,6 +58,68 @@ create table if not exists public.relay_threads (
 create index if not exists relay_threads_site_a_idx on public.relay_threads (site_a_id);
 create index if not exists relay_threads_site_b_idx on public.relay_threads (site_b_id);
 
+-- Mail clients and servers often lowercase the local part of an address, so
+-- inbound lookups are case-insensitive. These indexes back that lookup and
+-- guarantee no two aliases differ only by case. New aliases are generated
+-- lowercase; older ones are mixed-case base64url.
+create unique index if not exists relay_threads_alias_a_lower_idx on public.relay_threads (lower(alias_a));
+create unique index if not exists relay_threads_alias_b_lower_idx on public.relay_threads (lower(alias_b));
+
+-- Case-insensitive alias lookup for /api/relay/inbound. Returns the thread
+-- the alias belongs to (at most one row) and which side it addresses.
+create or replace function public.find_relay_thread(p_alias text)
+returns table (
+  id uuid,
+  site_a_id uuid,
+  site_b_id uuid,
+  niche text,
+  alias_is_a boolean
+)
+language sql
+stable
+set search_path = ''
+as $body$
+  select t.id, t.site_a_id, t.site_b_id, t.niche, true
+  from public.relay_threads t
+  where lower(t.alias_a) = lower(p_alias)
+  union all
+  select t.id, t.site_a_id, t.site_b_id, t.niche, false
+  from public.relay_threads t
+  where lower(t.alias_b) = lower(p_alias)
+  limit 1;
+$body$;
+
+-- One row per inbound email the mail worker hands to /api/relay/inbound, so
+-- relay contacts can be measured over time (Cloudflare's Email Routing
+-- analytics only keep ~30 days). Only metadata is stored, never the subject
+-- or body.
+create table if not exists public.relay_messages (
+  id uuid primary key default gen_random_uuid(),
+  thread_id uuid references public.relay_threads (id) on delete set null,
+  -- The recipient address as received (alias@RELAY_DOMAIN, or any other
+  -- address routed to the worker).
+  to_address text not null,
+  from_email text not null,
+  -- Which side of the thread sent it: 'a' = site_a's owner. Null when the
+  -- thread or sender couldn't be resolved.
+  sender_side text check (sender_side in ('a', 'b')),
+  outcome text not null check (outcome in (
+    'forwarded',
+    'send_failed',
+    'unknown_recipient',
+    'unknown_alias',
+    'site_gone',
+    'member_gone',
+    'recipient_unsubscribed',
+    'sender_mismatch',
+    'over_cap'
+  )),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists relay_messages_created_at_idx on public.relay_messages (created_at);
+create index if not exists relay_messages_thread_idx on public.relay_messages (thread_id);
+
 -- One row per calendar day, tracking total Resend sends (digests + relay
 -- forwards) so both stay under the account-wide 90/day cap.
 create table if not exists public.email_usage (
@@ -69,6 +131,7 @@ alter table public.members enable row level security;
 alter table public.sites enable row level security;
 alter table public.relay_threads enable row level security;
 alter table public.email_usage enable row level security;
+alter table public.relay_messages enable row level security;
 -- No policies on purpose: all access goes through the server-side secret key.
 
 -- Atomically reserves one send against today's usage row, returning whether

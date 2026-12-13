@@ -20,8 +20,23 @@ export function aliasEmail(alias: string) {
   return `${alias}@${getRelayDomain()}`
 }
 
+const ALIAS_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
+const ALIAS_LENGTH = 12 // ~62 bits
+
+// Lowercase alphanumerics only: mail clients and servers often lowercase the
+// local part of an address, and a mixed-case alias then no longer matches.
+// (Inbound lookup is case-insensitive anyway; see find_relay_thread.)
 function newAlias() {
-  return randomBytes(6).toString("base64url")
+  let alias = ""
+  while (alias.length < ALIAS_LENGTH) {
+    for (const byte of randomBytes(16)) {
+      // 252 = 7 * 36: rejecting the top 4 byte values keeps it unbiased.
+      if (byte < 252 && alias.length < ALIAS_LENGTH) {
+        alias += ALIAS_ALPHABET[byte % ALIAS_ALPHABET.length]
+      }
+    }
+  }
+  return alias
 }
 
 type Supabase = ReturnType<typeof getSupabaseAdmin>
