@@ -5,7 +5,7 @@
  * Run from a directory where `playwright` and `sharp` are installed
  * (modules resolve from the current working directory):
  *   npm i playwright@1.49.1 sharp@0.33.5
- *   node <repo>/.claude/skills/write-guide/scripts/screenshot.mjs shots.json
+ *   node <repo>/.claude/skills/article-writer/scripts/screenshot.mjs shots.json
  *
  * shots.json:
  * {
