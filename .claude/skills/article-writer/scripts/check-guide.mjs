@@ -3,7 +3,7 @@
  *
  *   (repo/apps/web) pnpm exec next dev -p 3123      # in the background
  *   (scratch dir with playwright installed)
- *   node <repo>/.claude/skills/write-guide/scripts/check-guide.mjs <slug> [outDir] [baseUrl]
+ *   node <repo>/.claude/skills/article-writer/scripts/check-guide.mjs <slug> [outDir] [baseUrl]
  *
  * Reports HTTP status, article word count, horizontal overflow at 390px
  * and 1280px, console errors, broken in-page / sibling-guide anchors, and
