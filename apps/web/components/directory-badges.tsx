@@ -2,7 +2,8 @@
 // Their free plans only list a site that links back to them from its homepage or footer,
 // so these links must stay dofollow (no rel="nofollow") and stay in the sitewide footer.
 // Removing a badge can get our listing, and the backlink it gives us, taken down.
-// Add new directories here when their free listing asks for a badge.
+// Add new directories here when their free listing asks for a badge, and remove a badge
+// if that directory doesn't list us (no listing means no backlink to justify it).
 
 const BADGES = [
   {
@@ -36,24 +37,6 @@ export function DirectoryBadges() {
           />
         </a>
       ))}
-      {/* Turbo0 has no badge image: its free plan only asks for a link back. */}
-      <a
-        href="https://turbo0.com"
-        target="_blank"
-        rel="noopener"
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs font-medium text-ink-secondary transition-colors hover:text-ink"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://turbo0.com/logo.png"
-          alt=""
-          width={16}
-          height={16}
-          loading="lazy"
-          className="size-4"
-        />
-        Featured on Turbo0
-      </a>
     </div>
   )
 }
