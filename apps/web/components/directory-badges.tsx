@@ -18,6 +18,12 @@ const BADGES = [
     img: "https://twelve.tools/badge1-light.svg",
     width: 133,
   },
+  {
+    name: "Startup Fame",
+    href: "https://startupfa.me/s/exchange-backlinks?utm_source=exchange-backlinks.com",
+    img: "https://startupfa.me/badges/featured-badge.webp",
+    width: 114,
+  },
 ]
 
 export function DirectoryBadges() {
