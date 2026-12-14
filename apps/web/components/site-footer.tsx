@@ -7,6 +7,7 @@ import {
 } from "@tabler/icons-react"
 
 import { Button } from "@workspace/ui/components/button"
+import { DirectoryBadges } from "@/components/directory-badges"
 import { Logo } from "@/components/logo"
 import { Eyebrow } from "@/components/section"
 import { ALTERNATIVES } from "@/lib/alternatives"
@@ -196,6 +197,8 @@ export function SiteFooter({
               ))}
             </FooterNav>
           </div>
+
+          <DirectoryBadges />
 
           <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 border-t border-border pt-5 text-[13px] text-ink-muted">
             <p>© 2026 Exchange Backlinks · Free forever · Open source</p>
