@@ -13,6 +13,11 @@ import {
   TimelineItem,
 } from "@/components/guides/article-blocks"
 import {
+  AbcSetupsDiagram,
+  AbcTradeDiagram,
+  LinkWheelDiagram,
+} from "@/components/guides/abc-diagrams"
+import {
   ExchangeProcessDiagram,
   ExchangeTypesDiagram,
 } from "@/components/guides/exchange-diagrams"
@@ -139,6 +144,8 @@ const components: MDXComponents = {
     </blockquote>
   ),
   // Guide building blocks (components/guides/), usable without imports.
+  AbcSetupsDiagram,
+  AbcTradeDiagram,
   Callout,
   EmailTemplate,
   Faq,
@@ -147,6 +154,7 @@ const components: MDXComponents = {
   Figure,
   GuideCta,
   LinkPatternsDiagram,
+  LinkWheelDiagram,
   QuestionCards,
   Timeline,
   TimelineItem,

@@ -41,7 +41,15 @@ function RiskTag({ risk }: { risk: Risk }) {
 }
 
 /** Small round node for the hub and ring diagrams. */
-function Dot({ cx, cy, label }: { cx: number; cy: number; label?: string }) {
+export function Dot({
+  cx,
+  cy,
+  label,
+}: {
+  cx: number
+  cy: number
+  label?: string
+}) {
   return (
     <g>
       <circle
@@ -67,7 +75,7 @@ function Dot({ cx, cy, label }: { cx: number; cy: number; label?: string }) {
 }
 
 /** Arrow from (x1, y1) toward (x2, y2), trimmed at both ends. */
-function TrimmedArrow({
+export function TrimmedArrow({
   id,
   x1,
   y1,

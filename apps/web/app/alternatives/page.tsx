@@ -262,6 +262,13 @@ export default function AlternativesPage() {
                 >
                   how to do a link exchange safely
                 </Link>
+                . Offered a three-way swap? Read{" "}
+                <Link
+                  href="/guides/abc-link-exchange"
+                  className="font-medium text-ink underline decoration-input underline-offset-4 transition-colors hover:decoration-current"
+                >
+                  what an ABC link exchange really is
+                </Link>
                 .
               </p>
               <ol className="mt-6 grid gap-5 sm:grid-cols-2">
