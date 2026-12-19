@@ -5,17 +5,22 @@ import { IconArrowRight, IconScale } from "@tabler/icons-react"
 import { JsonLd } from "@/components/json-ld"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { ALTERNATIVES, ALTERNATIVES_UPDATED } from "@/lib/alternatives"
+import { ALTERNATIVES, latestAlternativesUpdate } from "@/lib/alternatives"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 // Search Console shows this page outranking the homepage for list-intent
 // queries ("backlink exchange free / sites / marketplace / platform"), so it
-// leads with "link exchange sites". The root layout's brand suffix stays on
-// purpose: the brand name is itself the keyword ("exchange backlinks").
-const YEAR = ALTERNATIVES_UPDATED.slice(0, 4)
-const TITLE = `Best Link Exchange Sites in ${YEAR}`
-const DESCRIPTION =
-  "The best link exchange sites and backlink exchange platforms, free and paid — exchange networks, AI content tools, link marketplaces, and source-request sites, compared honestly."
+// leads with "link exchange sites". In Nov–Dec 2026 it sat at positions 7–13
+// for "best / top link exchange sites" with almost no clicks, so the title
+// now carries the count and "tools" ("link exchange tool" was landing on a
+// guide instead). The root layout's brand suffix stays on purpose: the brand
+// name is itself the keyword ("exchange backlinks").
+const YEAR = latestAlternativesUpdate().slice(0, 4)
+// Every comparison page plus Exchange Backlinks itself, which the page lists
+// first.
+const SITE_COUNT = ALTERNATIVES.length + 1
+const TITLE = `${SITE_COUNT} Best Link Exchange Sites & Tools in ${YEAR}`
+const DESCRIPTION = `${SITE_COUNT} link exchange sites and tools compared, free and paid: backlink exchange platforms, AI tools with link swaps, link marketplaces, and HARO-style sites.`
 
 const HOW_TO_CHOOSE = [
   {
@@ -103,12 +108,20 @@ export default function AlternativesPage() {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: {
           "@type": "ItemList",
-          itemListElement: ALTERNATIVES.map((alternative, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: `${alternative.name} alternative`,
-            url: `${SITE_URL}/alternatives/${alternative.slug}`,
-          })),
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: SITE_NAME,
+              url: SITE_URL,
+            },
+            ...ALTERNATIVES.map((alternative, i) => ({
+              "@type": "ListItem",
+              position: i + 2,
+              name: `${alternative.name} alternative`,
+              url: `${SITE_URL}/alternatives/${alternative.slug}`,
+            })),
+          ],
         },
       },
     ],
@@ -131,8 +144,8 @@ export default function AlternativesPage() {
               <span className="text-brand">compared honestly.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-ink-muted">
-              Backlink exchange platforms, AI content tools with a link exchange
-              bundled in, link marketplaces, and source-request sites — what
+              Backlink exchange platforms, link exchange tools bundled into AI
+              content apps, link marketplaces, and source-request sites — what
               each one actually gives you, what it costs, and where it still
               wins. {SITE_NAME} is the{" "}
               <Link
@@ -149,6 +162,36 @@ export default function AlternativesPage() {
 
         <div className="px-4 py-14 sm:px-6">
           <div className="mx-auto flex max-w-[1120px] flex-col gap-14">
+            <section aria-labelledby="free-pick">
+              <h2
+                id="free-pick"
+                className="font-heading text-2xl font-bold tracking-[-0.02em] text-ink"
+              >
+                The free one: {SITE_NAME}
+              </h2>
+              <Link
+                href="/"
+                className="group mt-5 flex flex-col rounded-xl border border-brand-border bg-brand-tint p-6 shadow-card transition-colors duration-200 hover:border-brand"
+              >
+                <span className="text-xs font-semibold text-brand-strong">
+                  Free backlink exchange · Our own project
+                </span>
+                <h3 className="mt-2 font-heading text-xl font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-brand-strong">
+                  {SITE_NAME}
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-secondary">
+                  One email a week that matches you with B2B sites in your
+                  niche. You see who the partner is before anything goes live,
+                  agree on the placement together, and swap one link each. No
+                  fees, credits, or paid tiers, and the code is open source.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-brand-strong transition-all duration-200 group-hover:gap-1.5">
+                  How the free backlink exchange works
+                  <IconArrowRight className="size-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </section>
+
             {groups.map((group) => (
               <section
                 key={group.category}

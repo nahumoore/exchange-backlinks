@@ -105,8 +105,10 @@ const EXCHANGE_TYPES = [
     verdict: "You don't pick the partner",
     body: "You earn credits by hosting links and spend them on links from a shared pool, often auto-inserted into AI-written articles. Convenient, but you rarely choose — or even see — the sites involved.",
     link: {
+      // Anchor for the list-intent queries ("link exchange sites") that the
+      // homepage and /alternatives were splitting in GSC, Nov–Dec 2026.
       href: "/alternatives",
-      label: "Backlink exchange platforms compared",
+      label: "Best link exchange sites, compared",
     },
   },
 ] as const
@@ -447,7 +449,14 @@ export default function Page() {
               >
                 how to do a link exchange safely
               </Link>
-              .
+              , or compare the{" "}
+              <Link
+                href="/alternatives"
+                className="font-medium text-ink underline decoration-input underline-offset-4 transition-colors hover:decoration-current"
+              >
+                best link exchange sites and tools
+              </Link>
+              , free and paid.
             </p>
           </div>
         </section>

@@ -31,7 +31,7 @@ export const GUIDES: Guide[] = [
     topic: "Link exchange",
     author: "nicolas-more",
     published: "2026-11-08",
-    updated: "2026-11-08",
+    updated: "2026-12-19",
     readingMinutes: 13,
   },
   {
@@ -39,11 +39,11 @@ export const GUIDES: Guide[] = [
     title: "Link exchange in SEO: what it is and how to do it safely",
     seoTitle: "Link Exchange in SEO: What It Is & How to Do It Safely",
     description:
-      "What a link exchange is, the types and how risky each one is, and a step-by-step process to find, vet, and track link exchange partners without breaking Google's rules.",
+      "What a link exchange (or link swap) is, the types and how risky each one is, and a step-by-step process to find, vet, and track partners without breaking Google's rules.",
     topic: "Link exchange",
     author: "nicolas-more",
     published: "2026-11-09",
-    updated: "2026-11-09",
+    updated: "2026-12-19",
     readingMinutes: 13,
   },
 ]
