@@ -9,7 +9,7 @@ import { GUIDES } from "@/lib/guides"
 import { SITE_URL } from "@/lib/site"
 
 // Bump when the page's copy changes meaningfully, never automatically.
-const HOME_UPDATED = "2026-12-13"
+const HOME_UPDATED = "2026-12-19"
 const SUBMIT_UPDATED = "2026-11-07"
 
 export default function sitemap(): MetadataRoute.Sitemap {

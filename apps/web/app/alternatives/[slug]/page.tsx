@@ -55,7 +55,7 @@ export async function generateMetadata(
   if (!alternative) return {}
 
   const title = alternativeTitle(alternative)
-  const description = `Comparing ${alternative.name} alternatives? See how a free B2B backlink exchange stacks up — pricing, what you actually get, and where ${alternative.name} still wins.`
+  const description = alternative.description
   const url = `/alternatives/${alternative.slug}`
 
   return {
@@ -160,8 +160,8 @@ export default async function AlternativePage(
                   </span>
                 </div>
                 <h1 className="mt-[18px] font-heading text-[2rem] leading-[1.1] font-bold tracking-[-0.03em] text-balance text-ink sm:text-[2.6rem] lg:text-[2.875rem]">
-                  The best {alternative.name} alternative,{" "}
-                  <span className="text-brand">free</span>
+                  The best {alternative.name} alternatives,{" "}
+                  <span className="text-brand">free</span> and paid
                 </h1>
                 <p className="mt-[18px] text-lg leading-[1.6] text-pretty text-ink-secondary sm:text-[1.1875rem]">
                   {alternative.tagline}
