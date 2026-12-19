@@ -46,6 +46,18 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-19",
     readingMinutes: 13,
   },
+  {
+    slug: "abc-link-exchange",
+    title: "ABC link exchange: what a 3-way swap is and whether it's safe",
+    seoTitle: "ABC Link Exchange (3-Way): What It Is & Is It Safe?",
+    description:
+      "What an ABC (3-way) link exchange is, the 4-way and link wheel variants, what Google has actually said, and why the triangle hides the swap but not the deal.",
+    topic: "Link exchange",
+    author: "nicolas-more",
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    readingMinutes: 12,
+  },
 ]
 
 export function getGuide(slug: string): Guide | undefined {

@@ -1,0 +1,279 @@
+export const faq = [
+  {
+    question: "Can Google detect a 3-way link exchange?",
+    answer:
+      "Google doesn't say how it detects link schemes, and it has never mentioned three-way exchanges by name. It does say its algorithms detect unnatural links at scale and nullify them, and that SpamBrain can spot sites used to pass outgoing links. A single triangle may go unnoticed; a network running many of them is the pattern those systems are built for.",
+  },
+  {
+    question: "Do ABC link exchanges still work in 2026?",
+    answer:
+      "Some ABC links probably still pass value, but nobody outside Google can tell you which ones. Google says it neutralizes the unnatural links it finds, so the realistic risk is that the time you put into a swap buys a link that counts for nothing. That uncertainty is the real cost.",
+  },
+  {
+    question: "Is a 4-way link exchange safer than a 3-way one?",
+    answer:
+      'No. Adding sites changes the shape of the deal, not the reason the links exist. It does add more people who can remove your link, and a bigger footprint. John Mueller called link wheels, the extreme version of the idea, "essentially link schemes."',
+  },
+  {
+    question: "Is a 3-way link exchange the same as a link wheel?",
+    answer:
+      "They're related but not the same. A 3-way exchange is a trade between three sites, usually two of them owned by the same person. A link wheel is a ring of sites, often built by one person, that link to each other and to one target site. Both are arranged links.",
+  },
+  {
+    question: "Can I do an ABC exchange if I only have one website?",
+    answer:
+      "Yes, as site A: you receive a link from one of their sites and give a link to another. That's the seat with the least control, because they choose both of the other sites. With one site, you're better off with a direct one-for-one swap you can see in full, or with links you earn.",
+  },
+  {
+    question: "Who chooses site C, and should I be told?",
+    answer:
+      "In most offers the person pitching you chooses site C, and they often don't say who owns it. You should always be told. If they won't name the owner of both the site that links to you and the site you'd link to, decline.",
+  },
+  {
+    question:
+      "If I link to someone from a guest post in return for a link, is that an ABC exchange?",
+    answer:
+      "It's a trade either way: the link is there because something was promised in return, whichever site it sits on. Google's July 2021 post on link spam specifically mentions guest posts \"primarily intended to gain links.\" Links you place inside guest posts should be ones you'd add with no deal attached.",
+  },
+  {
+    question: "Can agencies use client sites in ABC exchanges?",
+    answer:
+      "Some do, and it's the riskiest version: a client's site becomes link currency without the client deciding where its links go. If you're a client, ask your agency whether your site links out as part of exchanges. If you're the agency, get written consent and treat every link as an editorial decision.",
+  },
+  {
+    question: "What if the other site removes my link later?",
+    answer:
+      "In a triangle you have little leverage: the link you received sits on site B, and the link you gave points to site C. Ask once. Then decide whether your link to C still helps your readers on its own, and keep it or remove it on that basis.",
+  },
+  {
+    question: "Should ABC links be nofollow?",
+    answer:
+      'If a link exists because of a deal, Google\'s guidance is to qualify it: rel="nofollow", or rel="sponsored" if money, goods, or services changed hands. Most ABC offers fall apart once you suggest that, which tells you what the trade was for.',
+  },
+  {
+    question: "Are automated ABC exchange platforms safe?",
+    answer:
+      "They place your links on sites you didn't choose, in a pattern every member of the network shares. Google hasn't named any platform, but links arranged at scale are exactly what it says its algorithms look for. Prefer setups where you see the partner and place the link yourself.",
+  },
+]
+
+If you do your own link building, you've probably had this email: "I can't do a direct link swap, but I can get you a link from one of my other sites. In return, just link to this one." That's an ABC link exchange, also called a three-way or 3-way link exchange. It's pitched as the safe way to trade links, because Google can't see a swap that never goes both ways.
+
+This guide covers how the setup works, the 4-way and link wheel variants, what Google has actually said (and hasn't), and what to do when the offer lands in your inbox.
+
+<Callout title="The short answer">
+
+- **An ABC link exchange** is a three-site trade. Site B links to site A, and in return A links to site C, which usually has the same owner as B. Nobody links back directly, so no A ↔ B pair shows up.
+- **It's still a deal.** Google's spam policies are about why a link exists, not the shape it makes.
+- **It isn't safer than a direct swap.** The triangle hides the swap, not the deal, and you usually get the worse end.
+- **The realistic risk is wasted effort:** links Google ignores. A manual action is possible when the pattern is large.
+
+</Callout>
+
+## What is an ABC (3-way) link exchange?
+
+An ABC link exchange is a link trade between three websites, arranged so that no two of them link to each other. Site B links to site A. Instead of linking back to B, site A links to site C. The deal is the same as a direct swap. The difference is that each link points somewhere else, so there's no reciprocal pair to spot.
+
+### The two setups people mean
+
+The name covers two different arrangements, and most articles mix them up:
+
+<AbcSetupsDiagram />
+
+- **The triangle.** One person owns, or controls, sites B and C. This is what almost every "ABC only" email in your inbox is offering. The person pitching you gives from one of their sites and receives on another.
+- **The loop.** Three independent sites each link to the next one: A to B, B to C, C to A. Exchange platforms that run on credits use this shape so that no two members ever link directly. Some platforms add a waiting period before two members can link to each other the other way.
+
+In both setups, every link exists because of an agreement. The rest of this guide mostly deals with the triangle, because that's the offer you're likely to get.
+
+### ABC vs. reciprocal links
+
+| Setup              | Who links to whom                      | What it looks like                 | What it is              |
+| ------------------ | -------------------------------------- | ---------------------------------- | ----------------------- |
+| Natural reciprocal | A and B link to each other, no deal    | A ↔ B                              | Normal                  |
+| Direct swap        | A and B agree to link to each other    | A ↔ B                              | A link exchange         |
+| ABC triangle       | B links to A, A links to C (B's owner) | Two one-way links                  | A hidden link exchange  |
+| ABC loop           | A → B → C → A, by agreement            | Three one-way links                | A link exchange network |
+| Link wheel         | A ring of sites linking to one target  | Many one-way links in a fixed ring | A link scheme           |
+
+A reciprocal link describes a pattern, and plenty of them happen with no agreement at all. An ABC exchange is always an agreement; the pattern is just hidden. For the direct kind, see our guide to [reciprocal links and what Google says about them](/guides/reciprocal-links).
+
+### 4-way exchanges and link wheels
+
+If three sites hide a swap, four should hide it better. That's the logic behind 4-way exchanges (A → B → C → D → A) and, at the far end, link wheels: a ring of sites, often all built by one person, that link to each other and all point at one target site.
+
+<LinkWheelDiagram />
+
+More sites don't change why the links exist. They add more people who can quietly remove your link, and a bigger network to be part of. Asked about link wheels in October 2022, Google's John Mueller replied: "Those are essentially link schemes, so they would be against our spam policies" ([Search Engine Roundtable](https://www.seroundtable.com/google-link-wheels-34300.html)).
+
+## The ABC pitch, decoded
+
+Here's a typical offer, put together from the wording people post on Reddit and SEO forums:
+
+> Hi, I came across your article on [topic] and loved it. I run a few sites in the [niche] space, all DR 40+. I can get you a dofollow link from one of them in a relevant article. In return, I'd just need a link to [site C] from one of your posts. To keep things safe we only do ABC exchanges, no direct reciprocal links. Let me know!
+
+Read line by line, it tells you more than it seems to:
+
+| What they say                     | What it tells you                                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| "I run a few sites in your niche" | They control a group of sites. B and C are theirs, or their clients'.                                                            |
+| "All DR 40+"                      | Domain Rating is a third-party metric. It says nothing about traffic, or about whether Google gives the site's links any weight. |
+| "A link from one of them"         | They choose which site gives. Ask which one, and check its traffic.                                                              |
+| "A link to [site C]"              | They choose which site receives. C is the site they're trying to grow.                                                           |
+| "To keep things safe, ABC only"   | The setup exists to hide a trade. Hiding it is the part Google describes as deceptive.                                           |
+| What's missing                    | Who owns C, how long your link stays up, and how many other sites B links out to on the same terms.                              |
+
+## What Google has actually said about 3-way exchanges
+
+First, the honest part: **Google has never published anything that mentions three-way or ABC link exchanges by name.** Anyone who says "Google confirmed ABC is fine" or "Google confirmed it detects ABC" is guessing. What Google has said, about link exchanges, link schemes and the systems that catch them, applies to ABC exchanges without needing to name them:
+
+<Timeline>
+<TimelineItem date="July 26, 2021" who="Google Search Central blog" source="A reminder on qualifying links and our link spam update" href="https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update">
+
+Announcing the first link spam update, Google wrote that it observes "sites intentionally building spammy links with the intent of manipulating ranking, often in deceptive ways," and that "Sites taking part in link spam will see changes in Search as those links are re-assessed by our algorithms."
+
+</TimelineItem>
+<TimelineItem date="October 25, 2022" who="John Mueller, Google, on Twitter" source="Reported by Search Engine Roundtable" href="https://www.seroundtable.com/google-link-wheels-34300.html">
+
+On link wheels: "Those are essentially link schemes, so they would be against our spam policies."
+
+</TimelineItem>
+<TimelineItem date="November 2022" who="Google SEO office hours" source="Transcript on developers.google.com" href="https://developers.google.com/search/help/office-hours/2022/november">
+
+Asked why Google still uses backlinks if link building campaigns aren't allowed, Duy from Google's search team called "full link building campaigns" "essentially link spam according to our spam policy," and added: "We have many algorithms capable of detecting unnatural links at scale and nullify them."
+
+</TimelineItem>
+<TimelineItem date="December 14, 2022" who="Google Search Central blog" source="December 2022 link spam update" href="https://developers.google.com/search/blog/2022/12/december-22-link-spam-update">
+
+On SpamBrain, Google's spam-fighting AI: "it can now detect both sites buying links, and sites used for the purpose of passing outgoing links." The post adds that "spammy links are neutralized and any credit passed by these unnatural links are lost."
+
+</TimelineItem>
+<TimelineItem date="Today" who="Google Search spam policies" source="developers.google.com" href="https://developers.google.com/search/docs/essentials/spam-policies#link-spam">
+
+The link spam section lists "Excessive link exchanges ("Link to me and I'll link to you") or partner pages exclusively for the sake of cross-linking." The wording is about the agreement, not about which way the links point.
+
+</TimelineItem>
+</Timeline>
+
+<Figure
+  src="/guides/abc-link-exchange/link-spam-update-2021.webp"
+  alt="Google Search Central blog post from July 2021, with the paragraphs about deceptive link building and the link spam update highlighted"
+  width={1102}
+  height={924}
+  caption="Google's July 2021 link spam update announcement (excerpt; highlight added). Disguising a trade is the kind of deception the first paragraph describes."
+  source="Google Search Central"
+  sourceHref="https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update"
+/>
+
+Here's the November 2022 answer in full. The question starts at 6:08:
+
+<YouTube
+  id="TepFVYrBVg0"
+  title="English Google SEO office-hours from November 2022"
+  channel="Google Search Central"
+  start={368}
+  caption="Google SEO office hours, November 2022 (audio only). The question about backlinks starts at 6:08."
+/>
+
+Read together, these leave little room for the "ABC is safe" argument. The policy is about links that exist because of an arrangement. And since December 2022, Google says its systems look for "sites used for the purpose of passing outgoing links," which describes site B in a triangle.
+
+## Is an ABC link exchange safe?
+
+It isn't safer than a direct swap, and in a few ways it's worse. Here's what's known, what isn't, and where the risk really sits.
+
+### Can Google detect ABC links?
+
+Google doesn't publish how it detects link schemes, so nobody can tell you exactly how a given triangle is treated. What it does say is that it detects unnatural links "at scale." A single triangle between three otherwise normal sites may well go unnoticed. But ABC deals rarely come one at a time: the sites offering them usually link out on the same terms to many partners, and that repeated pattern is the kind of footprint link spam systems are built to find.
+
+The realistic outcome isn't a penalty. It's that the links get [ignored rather than punished](/guides/reciprocal-links#exchanged-links-get-ignored-not-penalized): the link you got stops counting, and the time you spent on the deal is gone. Manual actions do exist for both directions. "Unnatural links to your site" means Google "has detected a pattern of unnatural, artificial, deceptive, or manipulative links pointing to your site," and there's a matching action for unnatural links _from_ your site ([Search Console Help](https://support.google.com/webmasters/answer/9044175)). They become likely when exchanges are a large part of your links.
+
+### Who really owns site C?
+
+In a direct swap, the site you link to is the site that links to you, so you can check it once. In a triangle, the person pitching you picks both of the other sites, and it's easy to guess which way round they'll choose:
+
+<AbcTradeDiagram />
+
+From what people report in SEO communities, site C usually turns out to be one of these:
+
+- **Their main site,** the one they're building links to. Site B, which links to you, is a side project or a site that exists mainly to give links.
+- **A client's site.** You're doing an agency's link building for free, and the client may not know.
+- **A site you can't identify.** No about page, no named team, private domain registration.
+
+To find out, ask directly who owns B and C. Then check it yourself: about pages, author names, shared contact details or design, and B's outbound links. If B links out to dozens of unrelated businesses from similar-looking articles, it's a link seller, and your link from it is one of many.
+
+### The Ahrefs stat doesn't measure ABC exchanges
+
+Many pages selling ABC swaps quote Ahrefs' study: 73.6% of 140,592 domains had reciprocal links. The study is real, but it can't say anything about three-way exchanges. Both of its analyses counted direct pairs only: sites that link to you and that you link to. For the top-ranking pages, Ahrefs "Looked for overlap between the sites linking to those pages (referring domains) and the sites to which the residing website links out." A triangle has no such overlap by design, so it can't show up in that data.
+
+The study also states its own limit: it "doesn't actually prove that reciprocal linking is 100% safe to do," because of survivorship bias. And it was last updated on March 11, 2020 ([Ahrefs](https://ahrefs.com/blog/reciprocal-links/)). It doesn't show that ABC links are safe, and it doesn't show that they're risky. It simply doesn't cover them.
+
+## Natural triangles vs. arranged ones
+
+Links between three sites form triangles all the time without any deal. You cite a study published by site B; B recommends a tool built by site C; C mentions your product in a roundup. That's an A → B → C → A loop, and it's how the web normally works.
+
+So the shape isn't the problem. What makes a triangle a link scheme is that someone arranged it. Three questions separate the two:
+
+<QuestionCards
+  items={[
+    {
+      question: "Who chose site C?",
+      detail:
+        "If the person who gave you a link also chose where your link goes, it's a trade, however many sites are involved.",
+    },
+    {
+      question: "Would you link to site C if nobody had linked to you?",
+      detail:
+        "If yes, link to it, with no conditions. If no, the link only exists because of the deal.",
+    },
+    {
+      question: "Does either link depend on the other?",
+      detail:
+        '"Once your link is live, we\'ll publish yours" is a condition. Conditions are what turn a recommendation into an exchange.',
+    },
+  ]}
+/>
+
+For any other link you're unsure about, run the [5-question test for natural links](/guides/reciprocal-links#the-5-question-test-natural-link-or-link-scheme).
+
+## What to do when someone offers you an ABC swap
+
+You have three good options, and "accept as offered" isn't one of them:
+
+1. **Ask who owns B and C.** If they won't say, decline. A partner with nothing to hide will tell you.
+2. **Judge site C on its own.** If C is a page you'd cite anyway, link to it where it helps your readers, and don't make anything conditional. If it isn't, the deal is a link you'd never place, paid for with a link you can't vet.
+3. **Offer a direct, open alternative.** If the person behind the offer runs a relevant site, suggest one link each between the sites you actually care about, placed where it helps readers, with no network in between.
+
+A short reply that does that:
+
+<EmailTemplate
+  subject="Re: link exchange"
+  body={`Hi [First name],
+
+Thanks for reaching out. We don't do three-way swaps, but [their site] looks relevant to what we write about.
+
+If one of our articles is a genuine fit for your [page], I'm happy to link to it, and if you ever cover [your topic], our [resource] might be useful to your readers: [URL]. No conditions either way.
+
+[Your name]`}
+/>
+
+If you do agree to a swap, keep it small and visible: one relevant partner, one link each, placed editorially. Our step-by-step guide covers [how to do a link exchange safely](/guides/link-exchange-seo#how-to-do-a-link-exchange-safely-step-by-step), from vetting partners to tracking the links. If any condition stays attached to a link, Google's guidance is to qualify it with `rel="nofollow"`.
+
+<GuideCta title="Meet B2B sites you can actually see">
+
+Our [free backlink exchange](/) introduces you to B2B sites in your niche once a week. You see exactly who you're talking to, you decide together where each link goes, and there are no third sites in between.
+
+</GuideCta>
+
+## Alternatives to ABC exchanges
+
+If the goal is links that count, these get them without a trade to hide:
+
+- **Expert quotes** through source-request sites. See how [HARO and its alternatives](/alternatives/haro) compare.
+- **Linkable assets:** original data, templates, and free tools people cite without being asked.
+- **Natural B2B cross-linking:** integration pages, customer stories, co-marketing and podcast appearances, where each link has a clear reason to exist.
+- **A direct exchange you can see in full,** between two relevant sites, occasionally and in the open.
+
+To compare the platforms that offer link swaps, including the ones built on ABC loops and credits, see our roundup of [link exchange sites](/alternatives). And if you'd rather have link building handled without trading links at all, [Mentiohunt](https://mentiohunt.com), built by the team behind Exchange Backlinks, finds sites where your content belongs and runs the outreach for you.
+
+## Frequently asked questions
+
+<Faq items={faq} />

@@ -55,7 +55,7 @@ Each article links up to the homepage with the anchor "backlink exchange" or "fr
 | -------------------------------------------------------- | ------------------------------------------------------------------------ | ------------- | ----- | ------------------------------------------------------------------------------ |
 | Reciprocal links: are they safe for SEO?                 | reciprocal links, reciprocal link exchange, link exchange google penalty | 110 + 40 + 10 | 1     | Written 2026-11-08: [`/guides/reciprocal-links`](outlines/reciprocal-links.md) |
 | Link exchange in SEO: what it is and how to do it safely | link exchange seo, what is a link exchange                               | 90 + 30       | 3 / 9 | Written 2026-11-09: `/guides/link-exchange-seo`                                |
-| ABC (3-way) link exchange explained                      | abc link exchange, 3 way link exchange                                   | 20 + 10       | —     | Planned                                                                        |
+| ABC (3-way) link exchange explained                      | abc link exchange, 3 way link exchange                                   | 20 + 10       | —     | Written 2026-12-19: /guides/abc-link-exchange                                  |
 | Link exchange email templates                            | link exchange email template, link exchange outreach                     | —             | —     | Planned (GSC-only bet)                                                         |
 
 ### Cluster 2: Source-request platform alternatives (most demand, low KD)
