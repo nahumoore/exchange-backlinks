@@ -34,6 +34,11 @@ export type Alternative = {
    * Defaults to ALTERNATIVES_UPDATED. Never bump it automatically.
    */
   updated?: string
+  /**
+   * Set for pages added after the original batch (YYYY-MM-DD).
+   * Defaults to ALTERNATIVES_PUBLISHED.
+   */
+  published?: string
 }
 
 export const ALTERNATIVES: Alternative[] = [
@@ -115,7 +120,8 @@ export const ALTERNATIVES: Alternative[] = [
     tagline:
       "Matches B2B writers with expert sources for quotes, not backlinks.",
     description:
-      "Help a B2B Writer is free, but a used quote doesn't guarantee a link. Compare alternatives like HARO, Featured.com and Qwoted, plus a free B2B link exchange.",
+      "Help a B2B Writer is now MentionMatch, and a used quote doesn't guarantee a link. Compare HARO, Featured.com, Qwoted and a free B2B link exchange.",
+    updated: "2026-12-23",
   },
   {
     slug: "featured",
@@ -123,10 +129,10 @@ export const ALTERNATIVES: Alternative[] = [
     // "terkel" alone gets ~260 US searches/mo (DataForSEO, 2026-11).
     searchName: "Featured.com (Terkel)",
     category: "source-request platform",
-    tagline:
-      "Expert-quote marketplace (formerly Terkel) with free and paid tiers.",
+    tagline: "AI assistant for PR (formerly Terkel) with free and paid plans.",
     description:
-      "Featured.com (formerly Terkel): free tier, ~$99/mo Premium, and links aren't guaranteed. Compare alternatives like HARO, Qwoted, SourceBottle and a free exchange.",
+      "Featured.com (formerly Terkel): free plan, paid from $39/mo, links not guaranteed. Compare alternatives like HARO, Qwoted, SourceBottle and a free exchange.",
+    updated: "2026-12-23",
   },
   {
     slug: "haro",
@@ -135,9 +141,21 @@ export const ALTERNATIVES: Alternative[] = [
     tagline:
       "Free journalist-source matching by email digest — quotes, not links.",
     description:
-      "7 HARO alternatives compared: Featured.com, Qwoted, Source of Sources, SourceBottle, Help a B2B Writer and more, plus a free option where the link is the deal.",
+      "7 HARO alternatives compared: Featured.com, Qwoted, Source of Sources, SourceBottle, MentionMatch and more, plus a free option where the link is the deal.",
     listCount: 7,
-    updated: "2026-12-19",
+    updated: "2026-12-23",
+  },
+  {
+    slug: "qwoted",
+    name: "Qwoted",
+    category: "source-request platform",
+    tagline:
+      "Connects reporters with expert sources, with a cap on monthly pitches.",
+    description:
+      "Qwoted's free plan stops at 2 pitches a month and Pro is $149.99. Compare 7 Qwoted alternatives by price and pitch limits, including free ones like HARO.",
+    listCount: 7,
+    published: "2026-12-23",
+    updated: "2026-12-23",
   },
 ]
 

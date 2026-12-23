@@ -62,17 +62,21 @@ Each article links up to the homepage with the anchor "backlink exchange" or "fr
 
 These are brand-name searches. We can't rank for the bare brand, so we target "X alternatives" and "X review" pages instead. Volumes below are for the bare brand and serve as a demand proxy.
 
-| Planned page                                         | Brand demand                               | KD  | Status  |
-| ---------------------------------------------------- | ------------------------------------------ | --- | ------- |
-| Qwoted alternatives                                  | qwoted 9,900                               | 9   | Planned |
-| Connectively (HARO) alternatives                     | connectively 590                           | 25  | Planned |
-| Source of Sources alternatives                       | source of sources 390                      | 15  | Planned |
-| SourceBottle alternatives                            | sourcebottle 260                           | 5   | Planned |
-| Existing: HARO, Featured (Terkel), Help a B2B Writer | haro alternatives 90, help a b2b writer 90 | —   | Live    |
+| Planned page                                         | Brand demand                               | KD  | Status                                               |
+| ---------------------------------------------------- | ------------------------------------------ | --- | ---------------------------------------------------- |
+| Qwoted alternatives                                  | qwoted 9,900                               | 9   | Written 2026-12-23: `/alternatives/qwoted`           |
+| Connectively (HARO) alternatives                     | connectively 590                           | 25  | Planned                                              |
+| Source of Sources alternatives                       | source of sources 390                      | 15  | Done 2026-12-23 as a section of `/alternatives/haro` |
+| SourceBottle alternatives                            | sourcebottle 260                           | 5   | Planned                                              |
+| Existing: HARO, Featured (Terkel), Help a B2B Writer | haro alternatives 90, help a b2b writer 90 | —   | Live                                                 |
+
+Decided 2026-12-23: Source of Sources gets a section on `/alternatives/haro`, not its own page. The results for "source of sources alternatives" collapse into HARO lists, and we found no one searching for it separately.
 
 ### Cluster 3: Link building for B2B SaaS (bridge to Mentiohunt)
 
 This is where Mentiohunt CTAs fit most naturally (use `mentiohuntUrl()`).
+
+**On hold (2026-12-23):** mentiohunt.com already ranks for "saas link building" queries (GSC, Sep–Dec 2026), so the SaaS guide would compete with it.
 
 | Planned page                              | Target query                               | Vol.      | KD      | Status  |
 | ----------------------------------------- | ------------------------------------------ | --------- | ------- | ------- |

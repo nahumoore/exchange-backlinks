@@ -117,7 +117,7 @@ export default async function AlternativePage(
         headline: title,
         description: alternative.tagline,
         url,
-        datePublished: ALTERNATIVES_PUBLISHED,
+        datePublished: alternative.published ?? ALTERNATIVES_PUBLISHED,
         dateModified: updated,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: {
