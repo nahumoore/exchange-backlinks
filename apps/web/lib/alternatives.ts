@@ -57,43 +57,22 @@ export const ALTERNATIVES: Alternative[] = [
     name: "Outrank",
     category: "AI content platform",
     tagline:
-      "AI content automation tool whose subscribers can also swap backlinks.",
+      "AI content platform that also swaps backlinks between its customers.",
     description:
-      "Outrank is $99/mo for AI articles plus a credit-based backlink exchange. Compare Outrank alternatives for backlinks, including a free niche-matched exchange.",
+      "Outrank costs $99/mo and places exchange links without asking you. Compare 6 alternatives by price and control, including a free one with no content plan.",
+    listCount: 6,
+    updated: "2026-12-28",
   },
   {
     slug: "karmalinks",
     name: "KarmaLinks",
     category: "backlink exchange platform",
-    tagline: "A karma-point backlink exchange club for B2B SaaS companies.",
-    description:
-      "KarmaLinks needs DR 15+ and runs on karma points and ABC swaps. Compare KarmaLinks alternatives, including a free B2B link exchange with no DR minimum.",
-  },
-  {
-    slug: "rankchase",
-    name: "RankChase",
-    category: "backlink exchange platform",
-    tagline: "Automated niche-matched backlink exchange with a paid tier.",
-    description:
-      "RankChase's free tier hides who you're matched with; Premium is $19/mo per site. Compare RankChase alternatives, including a free exchange that shows it.",
-  },
-  {
-    slug: "arvow",
-    name: "Arvow",
-    category: "AI content platform",
     tagline:
-      "AI content and autoblogging suite with an automatic backlink exchange feature.",
+      "A points-based backlink exchange for B2B companies with DR 15 or more.",
     description:
-      "Arvow's backlink exchange needs a $39–$249/mo plan and lets AI insert the links. Compare Arvow alternatives, including a free exchange where you place each link.",
-  },
-  {
-    slug: "ranklytics",
-    name: "Ranklytics",
-    category: "AI content platform",
-    tagline:
-      "AI SEO content tool that also automates backlink exchange matching.",
-    description:
-      "Ranklytics bundles its backlink exchange into $19–79/mo AI content plans. Compare Ranklytics alternatives, including a free exchange with no subscription.",
+      "KarmaLinks needs DR 15+ and only allows ABC swaps. See what its points really buy and compare 5 alternatives, including a free exchange with no DR minimum.",
+    listCount: 5,
+    updated: "2026-12-28",
   },
   {
     slug: "collaborator",
@@ -109,19 +88,23 @@ export const ALTERNATIVES: Alternative[] = [
     slug: "authority-exchange",
     name: "Authority Exchange",
     category: "backlink exchange platform",
-    tagline: "A credit-based link exchange marketplace with a paid tier.",
+    tagline:
+      "A members-only marketplace for three-way link swaps, paid with credits.",
     description:
-      "Authority Exchange charges a monthly fee and prices links in DR-based credits. Compare Authority Exchange alternatives, including a free niche-matched exchange.",
+      "Authority Exchange starts at $499/mo. See what each link really costs and compare 5 alternatives, from free one-for-one swaps to $19/mo credit exchanges.",
+    listCount: 5,
+    updated: "2026-12-28",
   },
   {
     slug: "help-a-b2b-writer",
     name: "Help a B2B Writer",
     category: "source-request platform",
     tagline:
-      "Matches B2B writers with expert sources for quotes, not backlinks.",
+      "Matches B2B writers with expert sources. Now called MentionMatch.",
     description:
-      "Help a B2B Writer is now MentionMatch, and a used quote doesn't guarantee a link. Compare HARO, Featured.com, Qwoted and a free B2B link exchange.",
-    updated: "2026-12-23",
+      "Help a B2B Writer is now MentionMatch. See whether it's still active and compare 6 alternatives by B2B fit: HARO, Qwoted, Featured.com and a free link exchange.",
+    listCount: 6,
+    updated: "2026-12-28",
   },
   {
     slug: "featured",
@@ -156,6 +139,55 @@ export const ALTERNATIVES: Alternative[] = [
     listCount: 7,
     published: "2026-12-23",
     updated: "2026-12-23",
+  },
+]
+
+/**
+ * Tools listed on /alternatives without a comparison page of their own.
+ * Their old pages got impressions but no clicks, so in December 2026 they
+ * were folded into the index; next.config.ts redirects the old URLs to
+ * `/alternatives#<slug>`. Prices are quoted here, so re-check them whenever
+ * the index is refreshed.
+ */
+export type ListedTool = {
+  slug: string
+  name: string
+  category: string
+  url: string
+  price: string
+  summary: string
+}
+
+/** When the prices in LISTED_TOOLS were last checked (YYYY-MM-DD). */
+export const LISTED_TOOLS_CHECKED = "2026-12-28"
+
+export const LISTED_TOOLS: ListedTool[] = [
+  {
+    slug: "rankchase",
+    name: "RankChase",
+    category: "backlink exchange platform",
+    url: "https://www.rankchase.com/",
+    price: "Free, or $19/mo per site",
+    summary:
+      "Emails you matches by niche and Domain Rating, across 30+ categories. The free plan hides who the match is. Premium shows names and URLs and adds three-way (ABC) swaps.",
+  },
+  {
+    slug: "arvow",
+    name: "Arvow",
+    category: "AI content platform",
+    url: "https://arvow.com/backlink-exchange",
+    price: "From $39/mo yearly, $69 monthly",
+    summary:
+      "Writes and publishes AI articles, and places links between its customers inside them. The pricing page lists automatic backlinks from the Business plan up ($69/mo yearly, $169 monthly).",
+  },
+  {
+    slug: "ranklytics",
+    name: "Ranklytics",
+    category: "AI content platform",
+    url: "https://ranklytics.ai/features/backlink-exchange/",
+    price: "From $49/mo",
+    summary:
+      "Rank tracking and AI content with an exchange included. You can let it place links on its own, or use review mode and approve every match first.",
   },
 ]
 
