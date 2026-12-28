@@ -1,11 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { IconArrowRight, IconScale } from "@tabler/icons-react"
+import {
+  IconArrowRight,
+  IconArrowUpRight,
+  IconScale,
+} from "@tabler/icons-react"
 
 import { JsonLd } from "@/components/json-ld"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { ALTERNATIVES, latestAlternativesUpdate } from "@/lib/alternatives"
+import {
+  ALTERNATIVES,
+  LISTED_TOOLS,
+  LISTED_TOOLS_CHECKED,
+  latestAlternativesUpdate,
+} from "@/lib/alternatives"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 // Search Console shows this page outranking the homepage for list-intent
@@ -16,11 +25,21 @@ import { SITE_NAME, SITE_URL } from "@/lib/site"
 // guide instead). The root layout's brand suffix stays on purpose: the brand
 // name is itself the keyword ("exchange backlinks").
 const YEAR = latestAlternativesUpdate().slice(0, 4)
-// Every comparison page plus Exchange Backlinks itself, which the page lists
-// first.
-const SITE_COUNT = ALTERNATIVES.length + 1
+// Every comparison page, the tools listed without one, and Exchange Backlinks
+// itself, which the page lists first.
+const SITE_COUNT = ALTERNATIVES.length + LISTED_TOOLS.length + 1
 const TITLE = `${SITE_COUNT} Best Link Exchange Sites & Tools in ${YEAR}`
 const DESCRIPTION = `${SITE_COUNT} link exchange sites and tools compared, free and paid: backlink exchange platforms, AI tools with link swaps, link marketplaces, and HARO-style sites.`
+
+/** "2026-12-28" → "December 28, 2026". */
+const LISTED_CHECKED = new Date(
+  `${LISTED_TOOLS_CHECKED}T00:00:00Z`
+).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+})
 
 const HOW_TO_CHOOSE = [
   {
@@ -72,7 +91,8 @@ function groupByCategory() {
   return CATEGORY_ORDER.map((category) => ({
     category,
     items: groups.get(category) ?? [],
-  })).filter((group) => group.items.length > 0)
+    listed: LISTED_TOOLS.filter((tool) => tool.category === category),
+  })).filter((group) => group.items.length + group.listed.length > 0)
 }
 
 /** "AI content platform" → "AI content platforms" for group headings. */
@@ -120,6 +140,12 @@ export default function AlternativesPage() {
               position: i + 2,
               name: `${alternative.name} alternative`,
               url: `${SITE_URL}/alternatives/${alternative.slug}`,
+            })),
+            ...LISTED_TOOLS.map((tool, i) => ({
+              "@type": "ListItem",
+              position: ALTERNATIVES.length + i + 2,
+              name: tool.name,
+              url: `${url}#${tool.slug}`,
             })),
           ],
         },
@@ -232,6 +258,40 @@ export default function AlternativesPage() {
                         </span>
                       </div>
                     </Link>
+                  ))}
+                  {group.listed.map((tool) => (
+                    <div
+                      key={tool.slug}
+                      id={tool.slug}
+                      className="flex scroll-mt-24 flex-col rounded-xl border border-border bg-card p-6 shadow-card"
+                    >
+                      <span className="text-xs font-semibold text-ink-muted">
+                        {tool.price}
+                      </span>
+                      <h3 className="mt-2 font-heading text-xl font-semibold tracking-[-0.02em] text-ink">
+                        {tool.name}
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-6 text-ink-muted">
+                        {tool.summary}
+                      </p>
+                      <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+                        <span className="text-xs font-medium text-ink-muted">
+                          Price checked {LISTED_CHECKED}
+                        </span>
+                        <a
+                          href={tool.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-brand-strong"
+                        >
+                          Visit {tool.name}
+                          <IconArrowUpRight
+                            className="size-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </section>

@@ -5,6 +5,15 @@ import createMDX from "@next/mdx"
 const nextConfig: NextConfig = {
   transpilePackages: ["@workspace/ui"],
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // Comparison pages folded into the /alternatives index (LISTED_TOOLS in
+  // lib/alternatives.ts). Keep these for good: the old URLs were indexed.
+  async redirects() {
+    return ["rankchase", "arvow", "ranklytics"].map((slug) => ({
+      source: `/alternatives/${slug}`,
+      destination: `/alternatives#${slug}`,
+      statusCode: 301 as const,
+    }))
+  },
 }
 
 const withMDX = createMDX({
